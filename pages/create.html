@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="/assets/pp.png" />
+  <title>Create Account</title>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('/assets/log.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+
+    .create-container {
+      background-color: rgba(34, 34, 34, 0.8);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    h2 img {
+      width: 70px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-top: 10px;
+      color: #ddd;
+    }
+
+    input, select {
+      width: 95%;
+      padding: 10px;
+      margin-top: 5px;
+      background-color: #333;
+      border: 1px solid #555;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus {
+      border-color: #4285f4;
+      outline: none;
+    }
+
+    .side-by-side {
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .side-by-side > div {
+      flex: 1;
+    }
+
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #357ae8;
+    }
+    
+    button:disabled {
+      background-color: #555;
+      cursor: not-allowed;
+    }
+
+    .login-link {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .login-link a {
+      color: #4285f4;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    #signUpMessage, #signUpError {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      min-height: 20px;
+      display: none; 
+    }
+
+    #signUpMessage {
+      color: #2ecc71;
+      background-color: rgba(46, 204, 113, 0.1);
+    }
+
+    #signUpError {
+      color: #e74c3c;
+      background-color: rgba(231, 76, 60, 0.1);
+    }
+
+    #passwordRules {
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    #passwordRules ul {
+      padding-left: 20px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="create-container">
+    <h2><img src="/assets/pp.png" alt="Logo">Create an Account</h2>
+
+    <form id="signupForm" novalidate>
+      <label for="fName">First Name</label>
+      <input type="text" id="fName" placeholder="First Name" required />
+
+      <label for="lName">Last Name</label>
+      <input type="text" id="lName" placeholder="Last Name" required />
+
+      <label for="rEmail">Email</label>
+      <input type="email" id="rEmail" placeholder="Email" required />
+
+      <label for="profilePic">Profile Picture</label>
+      <input type="file" id="profilePic" accept="image/*" />
+
+      <div class="side-by-side">
+        <div>
+          <label for="age">Age</label>
+          <input type="number" id="age" placeholder="Age" min="1" max="120" required />
+        </div>
+        <div>
+          <label for="sex">Sex</label>
+          <select id="sex" required aria-label="Sex">
+            <option value="" disabled selected>Select Sex</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="rPassword">Password</label>
+      <input type="password" id="rPassword" placeholder="Password" required minlength="6" />
+      <div id="passwordRules" aria-live="polite">
+        Password must contain:
+        <ul>
+          <li>At least one uppercase letter (A-Z)</li>
+          <li>At least one special character (!@#$%^&*(),.?":{}|<>)</li>
+          <li>At least one number (0-9)</li>
+          <li>Minimum 6 characters</li>
+        </ul>
+      </div>
+
+      <button type="submit" id="submitSignUp">Create Account</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="/pages/login.html">Log in</a>.
+    </div>
+
+    <div id="signUpMessage" role="alert" aria-live="assertive"></div>
+    <div id="signUpError" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <script type="module">
+    // Import all necessary Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+    import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
+
+    // Use the correct Firebase config for your new project
+    const firebaseConfig = {
+      apiKey: "AIzaSyBKvXnmrDPrR2MBk_A0MOdIFNIRqREc8jo",
+      authDomain: "truthlens-d4bbb.firebaseapp.com",
+      projectId: "truthlens-d4bbb",
+      storageBucket: "truthlens-d4bbb.firebasestorage.app",
+      messagingSenderId: "282243147073",
+      appId: "1:282243147073:web:2fdf958383a2928bde2dc0"
+    };
+
+    // Initialize Firebase services
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    // THIS IS THE FIX: Specify the database ID
+    const db = getFirestore(app, "truthlens"); 
+    const storage = getStorage(app);
+
+    // Helper function to show messages to the user
+    function showMessage(message, element, isError = false) {
+        element.textContent = message;
+        element.style.display = message ? 'block' : 'none';
+        
+        if (isError) {
+            document.getElementById('signUpMessage').style.display = 'none';
+        } else {
+            document.getElementById('signUpError').style.display = 'none';
+        }
+    }
+
+    function validateName(name) {
+      return /^[a-zA-Z\s]+$/.test(name);
+    }
+    
+    function validatePassword(password) {
+      return /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>])(?=.*\d).{6,}$/.test(password);
+    }
+
+    const form = document.getElementById('signupForm');
+    const successEl = document.getElementById('signUpMessage');
+    const errorEl = document.getElementById('signUpError');
+    const submitBtn = document.getElementById('submitSignUp');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      showMessage("Processing...", successEl);
+
+      const firstName = document.getElementById('fName').value.trim();
+      const lastName = document.getElementById('lName').value.trim();
+      const email = document.getElementById('rEmail').value.trim();
+      const password = document.getElementById('rPassword').value;
+      const age = document.getElementById('age').value;
+      const sex = document.getElementById('sex').value;
+      const imageFile = document.getElementById('profilePic').files[0];
+
+      if (!validateName(firstName) || !validateName(lastName) || !email || !password || !age || !sex) {
+        showMessage('Please fill out all required fields.', errorEl, true);
+        submitBtn.disabled = false;
+        return;
+      }
+      if (!validatePassword(password)) {
+          showMessage('Password does not meet the requirements.', errorEl, true);
+          submitBtn.disabled = false;
+          return;
+      }
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        let profilePicUrl = null;
+
+        if (imageFile) {
+          const storagePath = `User's Profile Picture/${user.uid}/${imageFile.name}`;
+          const storageRef = ref(storage, storagePath);
+          const snapshot = await uploadBytes(storageRef, imageFile);
+          profilePicUrl = await getDownloadURL(snapshot.ref);
+        }
+
+        await setDoc(doc(db, "users", user.uid), {
+          firstName,
+          lastName,
+          email,
+          age: Number(age),
+          sex,
+          profilePicUrl: profilePicUrl
+        });
+
+        showMessage("User account created successfully! Redirecting to login...", successEl);
+        form.reset();
+
+        setTimeout(() => {
+          window.location.href = '/pages/login.html';
+        }, 3000);
+
+      } catch (err) {
+        console.error("Signup Error:", err);
+        let message = 'Failed to create account. Please try again.';
+        if (err.code === 'auth/email-already-in-use') {
+          message = 'This email is already registered.';
+        } else if (err.code === 'auth/invalid-email') {
+          message = 'Please enter a valid email address.';
+        }
+        showMessage(message, errorEl, true);
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

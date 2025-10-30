@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEST - Deepfake Detection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      color: white;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px 5px;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 20px;
+      background: #2a2a2a;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .success { color: #4CAF50; }
+    .error { color: #f44336; }
+    input[type="file"] {
+      margin: 20px 0;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Deepfake Detection Test Page</h1>
+  <p>This is a minimal test page with NO cache, NO form issues.</p>
+  
+  <div>
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+  
+  <button type="button" class="btn" id="analyzeBtn" onclick="analyze()">
+    🔍 Analyze Image
+  </button>
+  
+  <button type="button" class="btn" onclick="location.reload();">
+    🔄 Reload Page
+  </button>
+  
+  <div id="result"></div>
+
+  <script>
+    console.log('🚀 TEST PAGE LOADED - ' + new Date().toISOString());
+    
+    const API_URL = 'http://127.0.0.1:5001/api';
+    let selectedFile = null;
+    
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      selectedFile = e.target.files[0];
+      console.log('✅ File selected:', selectedFile?.name);
+    });
+    
+    async function analyze() {
+      console.log('🎯 ANALYZE CLICKED');
+      
+      const resultDiv = document.getElementById('result');
+      const btn = document.getElementById('analyzeBtn');
+      
+      if (!selectedFile) {
+        resultDiv.innerHTML = '<span class="error">❌ Please select a file first!</span>';
+        return;
+      }
+      
+      btn.disabled = true;
+      resultDiv.innerHTML = '⏳ Analyzing...';
+      
+      try {
+        console.log('📤 Sending file:', selectedFile.name);
+        
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        
+        const response = await fetch(`${API_URL}/detect`, {
+          method: 'POST',
+          body: formData
+        });
+        
+        console.log('📥 Response status:', response.status);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('📊 Data received:', data);
+        
+        // Display results
+        resultDiv.innerHTML = `
+<span class="success">✅ SUCCESS!</span>
+
+<strong>Prediction:</strong> ${data.prediction}
+<strong>Confidence:</strong> ${data.confidence}%
+<strong>Real Probability:</strong> ${data.real_probability}%
+<strong>Fake Probability:</strong> ${data.fake_probability}%
+
+<strong>Full Response:</strong>
+${JSON.stringify(data, null, 2)}
+        `;
+        
+      } catch (err) {
+        console.error('❌ Error:', err);
+        resultDiv.innerHTML = `<span class="error">❌ Error: ${err.message}</span>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    
+    // Prevent ANY form submission
+    document.addEventListener('submit', (e) => {
+      e.preventDefault();
+      console.log('🛑 Form submission prevented');
+      return false;
+    });
+  </script>
+</body>
+</html>

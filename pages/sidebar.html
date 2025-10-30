@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/assets/pp.png"> 
+    <title>Profile Setting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/pages/navbar.css">
+    <link rel="stylesheet" href="/pages/sidebar.css">
+    
+    <style>
+        /* Global Background Style */
+        body {
+            background: url('/assets/create.png') no-repeat center center fixed;
+            background-size: cover; 
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000; 
+        }
+
+        /* FIX: Make the sidebar fixed and position it */
+        .glass-sidebar {
+            background-color: rgba(10, 25, 49, 0.8);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px); 
+            border-right: 1px solid rgba(255, 255, 255, 0.2); 
+            
+            /* FIX: Fixed Positioning to act like a fixed navbar, starting below the main navbar */
+            position: fixed; 
+            top: 60px;       /* Assuming main navbar height is 60px */
+            left: 0;
+            z-index: 999;    
+            width: 16rem;    /* w-64 in Tailwind is 16rem (256px) */
+            height: calc(100vh - 60px); /* Full screen height minus navbar height */
+            overflow-y: auto; 
+        }
+
+        /* Sidebar Link Hover Effects (Underline) */
+        /* Sidebar Link Hover Effects (Underline) */
+        .nav-link {
+            position: relative;
+            padding-bottom: 7px !important; 
+            overflow: hidden;
+            color: #E0E0E0;      /* Sets the font color to a light gray. Use #FFFFFF for pure white. */
+            font-weight: 500;     /* Sets the font weight. 400=normal, 500=medium, 700=bold. */
+        }
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1); 
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0; 
+            width: 0;
+            height: 3px;
+            background: #ff4b5c;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* FIX: Main Wrapper Structure */
+        .main-wrapper {
+            padding-top: 60px; /* Space for the fixed navbar */
+            margin-left: 16rem; 
+            min-height: 100vh;
+        }
+
+        /* Content Area Styles */
+        .main-content-area {
+            background-color: transparent;
+        }
+        .input-container {
+            background-color: transparent; 
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 0.5rem; 
+            padding: 0.75rem 1rem;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+    <script type="module">
+      import { loadAndInitializeNavbar } from '/backend/firebase.js';
+      // This one function does everything!
+      loadAndInitializeNavbar();
+    </script>
+
+    <div class="glass-sidebar">
+        <div class="p-6">
+            <a href="/pages/sidebar.html" class="block text-white transition-colors duration-150 hover:text-gray-300">
+                <h2 class="text-2xl font-semibold mb-6 pt-2">Profile Setting</h2>
+            </a>
+            
+            <ul class="space-y-1">
+                
+                <li>
+                    <a href="/User/profile.html" class="nav-link block p-3 text-lg rounded-md transition-colors duration-150 hover:text-[#ff4b5c]">
+                        Account Information
+                    </a>
+                </li>
+                 
+                <li>
+                    <a href="/User/act.html" class="nav-link block p-3 text-lg rounded-md transition-colors duration-150 hover:text-[#ff4b5c]">
+                        Activity Management
+                    </a>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-wrapper"> 
+        <div class="text-white">
+            <main class="main-content-area p-8">
+                <h1 class="text-3xl font-light mb-6">Welcome to your Profile Settings!</h1>
+                <p class="text-lg mb-8">Select an option from the sidebar to manage your account.</p>
+                
+                <div class="flex flex-col md:flex-row gap-10 max-w-4xl">
+                    <div class="flex-1 space-y-6">
+                        
+                        <div class="input-container">
+                            <label for="name" class="block text-sm text-gray-400">Name:</label>
+                            <input type="text" id="name" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled>
+                        </div>
+
+                        <div class="input-container">
+                            <label for="email" class="block text-sm text-gray-400">Email Address:</label>
+                            <input type="email" id="email" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="input-container flex-1">
+                                <label for="age" class="block text-sm text-gray-400">Age:</label>
+                                <input type="text" id="age" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled>
+                            </div>
+                            <div class="input-container flex-1">
+                                <label for="sex" class="block text-sm text-gray-400">Sex:</label>
+                                <input type="text" id="sex" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled>
+                            </div>
+                        </div>
+                        
+                        <button id="deleteAccountBtn" class="input-container block w-full text-left font-semibold text-red-400 transition-colors hover:bg-white/10" type="button">
+                            Delete Account
+                        </button>
+
+                    </div>
+                    
+                    <div class="flex-shrink-0 flex justify-center md:justify-start items-center">
+                        <div id="profile-pic-container" class="w-48 h-48 border border-white rounded-full flex items-center justify-center bg-white overflow-hidden">
+                            <i class="fas fa-user text-gray-900 text-[100px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="/backend/firebase.js"></script>
+    <script>
+      fetch("/pages/navbar.html")
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("navbar-container").innerHTML = html;
+        })
+        .catch(err => console.error("Navbar load failed:", err));
+    </script>
+    
+    <script type="module">
+        // Import necessary functions and objects from your firebase.js
+        import { auth, db, deleteCurrentUserAccount } from '/backend/firebase.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const ageInput = document.getElementById('age');
+        const sexInput = document.getElementById('sex');
+        const profilePicContainer = document.getElementById('profile-pic-container');
+        const deleteBtn = document.getElementById('deleteAccountBtn');
+
+        // Listen for authentication state changes
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // User is signed in, get their data from Firestore
+                const userDocRef = doc(db, "users", user.uid);
+                const userDoc = await getDoc(userDocRef);
+
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    
+                    // Populate the input fields with user data
+                    nameInput.value = `${userData.firstName} ${userData.lastName}`;
+                    emailInput.value = userData.email;
+                    ageInput.value = userData.age;
+                    sexInput.value = userData.sex;
+                    
+                    // Display the profile picture
+                    if (userData.profilePicUrl) {
+                        profilePicContainer.innerHTML = `<img src="${userData.profilePicUrl}" alt="Profile Picture" class="w-full h-full object-cover">`;
+                    }
+
+                } else {
+                    console.log("No such document in Firestore!");
+                    // Handle case where user exists in Auth but not in Firestore
+                    nameInput.value = "Data not found";
+                }
+            } else {
+                // User is signed out, redirect to login page
+                window.location.replace("/pages/login.html");
+            }
+        });
+
+        // Add event listener for the delete button
+        deleteBtn.addEventListener('click', async () => {
+            // Show a confirmation dialog before deleting
+            const isConfirmed = confirm("Are you sure you want to delete your account? This action cannot be undone.");
+
+            if (isConfirmed) {
+                try {
+                    await deleteCurrentUserAccount();
+                    // The function will handle the redirect on success
+                    alert("Account deleted successfully.");
+                } catch (error) {
+                    // The function in firebase.js already shows an alert, but you can add more logic here if needed.
+                    console.error("Failed to delete account from profile page.", error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+2025-10-05 22:08:17,121 - INFO - Using device: cpu
+2025-10-05 22:08:17,796 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-05 22:08:18,555 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-05 22:08:18,965 - INFO - Total parameters: 18,467,145
+2025-10-05 22:08:18,965 - INFO - Trainable parameters: 18,467,145
+2025-10-05 22:08:18,969 - INFO - Starting training...
+2025-10-07 13:15:27,552 - INFO - Using device: cpu
+2025-10-07 13:15:28,070 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-07 13:15:29,421 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-07 13:15:29,705 - INFO - Total parameters: 18,467,145
+2025-10-07 13:15:29,705 - INFO - Trainable parameters: 18,467,145
+2025-10-07 13:15:29,709 - INFO - Starting training...
+2025-10-07 13:15:30,249 - INFO - Training samples: 16574
+2025-10-07 13:15:30,249 - INFO - Validation samples: 2450
+2025-10-07 13:15:30,250 - INFO - Test samples: 2344
+2025-10-07 13:15:30,250 - INFO - Classes: ['fake', 'real']
+2025-10-07 13:15:30,251 - INFO - 
+Epoch 1/50
+2025-10-07 13:15:30,251 - INFO - --------------------------------------------------
+2025-10-07 21:09:16,682 - INFO - Using device: cuda
+2025-10-07 21:09:16,926 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-07 21:09:17,738 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-07 21:09:18,761 - INFO - Total parameters: 18,467,145
+2025-10-07 21:09:18,761 - INFO - Trainable parameters: 18,467,145
+2025-10-07 21:09:18,763 - INFO - Starting training...
+2025-10-07 21:09:19,147 - INFO - Training samples: 16574
+2025-10-07 21:09:19,147 - INFO - Validation samples: 2450
+2025-10-07 21:09:19,148 - INFO - Test samples: 2344
+2025-10-07 21:09:19,148 - INFO - Classes: ['fake', 'real']
+2025-10-07 21:09:19,148 - INFO - 
+Epoch 1/50
+2025-10-07 21:09:19,149 - INFO - --------------------------------------------------
+2025-10-07 21:34:51,996 - INFO - Using device: cuda
+2025-10-07 21:34:52,720 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-07 21:34:54,672 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-07 21:34:56,026 - INFO - Total parameters: 18,467,145
+2025-10-07 21:34:56,027 - INFO - Trainable parameters: 18,467,145
+2025-10-07 21:34:56,032 - INFO - Starting training...
+2025-10-10 13:55:23,831 - INFO - Using device: cuda
+2025-10-10 13:55:24,388 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-10 13:55:25,889 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-10 13:55:26,593 - INFO - Total parameters: 18,467,145
+2025-10-10 13:55:26,593 - INFO - Trainable parameters: 18,467,145
+2025-10-10 13:55:26,598 - INFO - Starting training...
+2025-10-10 13:55:26,600 - INFO - Loading checkpoint from C:\Users\lance\Downloads\system-gradcam-and-b4-main\efficientnet_b4_training\models\latest_checkpoint.pth
+2025-10-10 13:55:28,312 - INFO - Training samples: 14474
+2025-10-10 13:55:28,313 - INFO - Validation samples: 2000
+2025-10-10 13:55:28,313 - INFO - Test samples: 1894
+2025-10-10 13:55:28,313 - INFO - Classes: ['fake', 'real']
+2025-10-10 13:55:28,313 - INFO - 
+Epoch 20/50
+2025-10-10 13:55:28,313 - INFO - --------------------------------------------------
+2025-10-10 14:19:33,053 - INFO - Train Loss: 0.0009, Train Acc: 99.98%, Train AUC-ROC: 1.0000
+2025-10-10 14:19:33,059 - INFO - Val Loss: 0.0000, Val Acc: 100.00%, Val AUC-ROC: 1.0000
+2025-10-10 14:19:33,061 - INFO - Learning Rate: 0.000051
+2025-10-10 14:19:33,895 - INFO - 
+Epoch 21/50
+2025-10-10 14:19:33,895 - INFO - --------------------------------------------------
+2025-10-10 14:31:32,633 - INFO - Using device: cuda
+2025-10-10 14:31:33,293 - INFO - Loading pretrained weights from Hugging Face hub (timm/efficientnet_b4.ra2_in1k)
+2025-10-10 14:31:34,543 - INFO - [timm/efficientnet_b4.ra2_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2025-10-10 14:31:35,515 - INFO - Total parameters: 18,467,145
+2025-10-10 14:31:35,516 - INFO - Trainable parameters: 18,467,145
+2025-10-10 14:31:35,523 - INFO - Starting training...
+2025-10-10 14:31:35,525 - INFO - Loading checkpoint from C:\Users\lance\Downloads\system-gradcam-and-b4-main\efficientnet_b4_training\models\latest_checkpoint.pth
+2025-10-10 14:31:37,274 - INFO - Training samples: 15322
+2025-10-10 14:31:37,275 - INFO - Validation samples: 2171
+2025-10-10 14:31:37,275 - INFO - Test samples: 2015
+2025-10-10 14:31:37,276 - INFO - Classes: ['fake', 'real']
+2025-10-10 14:31:37,276 - INFO - 
+Epoch 21/50
+2025-10-10 14:31:37,276 - INFO - --------------------------------------------------
+2025-10-10 14:50:25,713 - INFO - Train Loss: 0.0009, Train Acc: 99.97%, Train AUC-ROC: 1.0000
+2025-10-10 14:50:25,727 - INFO - Val Loss: 0.0031, Val Acc: 99.86%, Val AUC-ROC: 1.0000
+2025-10-10 14:50:25,728 - INFO - Learning Rate: 0.000043
+2025-10-10 14:50:27,449 - INFO - 
+Epoch 22/50
+2025-10-10 14:50:27,450 - INFO - --------------------------------------------------
+2025-10-10 15:10:00,462 - INFO - Train Loss: 0.0004, Train Acc: 99.99%, Train AUC-ROC: 1.0000
+2025-10-10 15:10:00,487 - INFO - Val Loss: 0.0000, Val Acc: 100.00%, Val AUC-ROC: 1.0000
+2025-10-10 15:10:00,489 - INFO - Learning Rate: 0.000035
+2025-10-10 15:10:01,984 - INFO - 
+Epoch 23/50
+2025-10-10 15:10:01,985 - INFO - --------------------------------------------------
+2025-10-10 15:30:23,376 - INFO - Train Loss: 0.0014, Train Acc: 99.97%, Train AUC-ROC: 1.0000
+2025-10-10 15:30:23,390 - INFO - Val Loss: 0.0000, Val Acc: 100.00%, Val AUC-ROC: 1.0000
+2025-10-10 15:30:23,391 - INFO - Learning Rate: 0.000028
+2025-10-10 15:30:25,286 - INFO - 
+Epoch 24/50
+2025-10-10 15:30:25,289 - INFO - --------------------------------------------------
+2025-10-10 16:02:18,399 - INFO - Train Loss: 0.0001, Train Acc: 99.99%, Train AUC-ROC: 1.0000
+2025-10-10 16:02:18,420 - INFO - Val Loss: 0.0000, Val Acc: 100.00%, Val AUC-ROC: 1.0000
+2025-10-10 16:02:18,426 - INFO - Learning Rate: 0.000021
+2025-10-10 16:02:21,495 - INFO - 
+Epoch 25/50
+2025-10-10 16:02:21,510 - INFO - --------------------------------------------------
+2025-10-10 16:24:08,789 - INFO - Train Loss: 0.0004, Train Acc: 99.98%, Train AUC-ROC: 1.0000
+2025-10-10 16:24:08,810 - INFO - Val Loss: 0.0000, Val Acc: 100.00%, Val AUC-ROC: 1.0000
+2025-10-10 16:24:08,811 - INFO - Learning Rate: 0.000015
+2025-10-10 16:24:10,905 - INFO - 
+Epoch 26/50
+2025-10-10 16:24:10,905 - INFO - --------------------------------------------------

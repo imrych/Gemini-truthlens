@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Detection - TruthLens</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      color: white;
+    }
+    h1 { color: #667eea; }
+    .status { padding: 20px; margin: 20px 0; border-radius: 10px; }
+    .success { background: rgba(76, 175, 80, 0.2); border: 2px solid #4CAF50; }
+    .error { background: rgba(244, 67, 54, 0.2); border: 2px solid #f44336; }
+    .info { background: rgba(33, 150, 243, 0.2); border: 2px solid #2196F3; }
+    button {
+      padding: 12px 30px;
+      margin: 10px 5px;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { opacity: 0.9; }
+    #results { margin-top: 20px; }
+    pre { background: #2a2a2a; padding: 15px; border-radius: 5px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>🔍 Detection System Test</h1>
+  
+  <div class="info">
+    <strong>Server Status:</strong> <span id="serverStatus">Checking...</span>
+  </div>
+  
+  <div>
+    <button onclick="checkServer()">Check Server Connection</button>
+    <button onclick="location.href='User/Detection.html'">Open Detection Page</button>
+  </div>
+  
+  <div id="results"></div>
+
+  <script>
+    const API_URL = 'http://127.0.0.1:5001/api';
+    
+    async function checkServer() {
+      const results = document.getElementById('results');
+      results.innerHTML = '<div class="info">Testing server connection...</div>';
+      
+      try {
+        const response = await fetch(`${API_URL}/health`);
+        const data = await response.json();
+        
+        if (data.status === 'ok') {
+          document.getElementById('serverStatus').innerHTML = '✅ ONLINE';
+          results.innerHTML = `
+            <div class="success">
+              <h3>✅ Server is Running!</h3>
+              <p><strong>Status:</strong> ${data.status}</p>
+              <p><strong>Gemini AI:</strong> ${data.gemini_loaded ? '✅ Loaded' : '❌ Not loaded'}</p>
+              <p><strong>Detection Method:</strong> ${data.detection_method}</p>
+              <p><strong>Endpoint:</strong> ${API_URL}</p>
+              <br>
+              <strong>You can now:</strong>
+              <ol>
+                <li>Click "Open Detection Page" above</li>
+                <li>Upload an image</li>
+                <li>Click "Analyze"</li>
+                <li>View the results (page should NOT refresh)</li>
+              </ol>
+            </div>
+            <h4>Server Response:</h4>
+            <pre>${JSON.stringify(data, null, 2)}</pre>
+          `;
+        }
+      } catch (err) {
+        document.getElementById('serverStatus').innerHTML = '❌ OFFLINE';
+        results.innerHTML = `
+          <div class="error">
+            <h3>❌ Cannot Connect to Server</h3>
+            <p><strong>Error:</strong> ${err.message}</p>
+            <br>
+            <strong>To fix this:</strong>
+            <ol>
+              <li>Open a PowerShell terminal</li>
+              <li>Navigate to: <code>C:\\Users\\lance\\Documents\\Truthlens-main(2)\\backend</code></li>
+              <li>Run: <code>python app.py</code></li>
+              <li>Wait for "Running on http://127.0.0.1:5001"</li>
+              <li>Click "Check Server Connection" again</li>
+            </ol>
+          </div>
+        `;
+      }
+    }
+    
+    // Auto-check on load
+    window.addEventListener('load', checkServer);
+  </script>
+</body>
+</html>

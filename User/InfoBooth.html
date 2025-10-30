@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infobooth — TruthLens</title>
+  <link rel="icon" type="image/x-icon" href="/assets/pp.png"> 
+  <link rel="stylesheet" href="/pages/navbar.css">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: auto;
+      font-family: 'Montserrat', sans-serif;
+      background: url('/assets/create.png') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      padding-top: 80px; /* Push content down so it’s not hidden by fixed navbar */
+    }
+
+    /* Banner */
+    .banner {
+      margin-top: 50px;
+      width: 100;
+      height: 150px; /* adjustable */
+      background: linear-gradient(135deg,#04268d, #000000);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      position: relative;
+      overflow: visible; /* let image overflow outside */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+      .banner-text h1 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        margin: 0 10px 10px 0;
+      }
+
+      .banner-text p {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin: 0;
+      }
+
+
+    /* Info image overlay */
+    .info-image {
+      position: absolute;
+      right: 10px;   /* pushes it outside the banner */
+      top: 40%;
+      transform: translateY(-50%);
+      width: 500px;   /* bigger than banner height */
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .banner {
+        height: 180px;
+        padding: 0 20px;
+      }
+
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+
+      .info-image {
+        width: 220px;
+        right: -40px;
+      }
+    /* Content (fixed) */
+    .content {
+      margin-top: 20px;       /* distance from banner */
+      padding: 100px 40px;    /* ✅ big padding as you requested */
+      max-width: 1000px;      /* keeps it from going full screen */
+      margin-left: auto;      /* centers horizontally */
+      margin-right: auto;     /* centers horizontally */
+      background: #fff;
+      color: #000;            /* text visible on white background */
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .content h2 {
+      margin-top: 0;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .banner {
+        height: 180px;
+        padding: 0 20px;
+      }
+
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+
+      .info-image {
+        width: 220px;
+        right: -40px;
+      }
+
+       .content {
+        padding: 40px 20px;  /* smaller padding for mobile */
+        max-width: 95%;
+      }
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Navbar loads here -->
+  <div id="navbar-container"></div>
+  <script type="module">
+    import { loadAndInitializeNavbar } from '/backend/firebase.js';
+    // This one function does everything!
+    loadAndInitializeNavbar();
+  </script>
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-text">
+      <h1>Welcome to the InfoBooth</h1>
+      <p>TruthSpotter: A Guide to Detecting AI-Created Media</p>
+    </div>
+    <img src="/assets/info.png" alt="Info" class="info-image">
+  </div>
+
+  <!-- Extra Content -->
+  <div class="content" style="padding: 25px 60px;">
+    <h2>What Are AI-Generated Media?</h2>
+    <p>
+      AI-generated media refers to digital content, including images, videos, and text,
+      created by artificial intelligence algorithms. These algorithms leverage machine learning
+      to analyze data and generate new content based on patterns they identify. This technology
+      is rapidly transforming various fields by enabling faster and more scalable content creation.
+      However, it also raises important ethical considerations regarding authenticity, intellectual
+      property, and the potential for misuse.
+    </p>
+
+    <hr>
+
+    <h2>Visual Indicators: How to Spot AI-Generated Image Artifacts</h2>
+
+    <p><strong>According to Northwestern’s Detect Fakes, focus your attention on:</strong></p>
+    <ul>
+      <li>Cheeks &amp; Forehead – skin texture that’s mismatched in age or lighting</li>
+      <li>Eyes &amp; Eyebrows – lighting physics often misaligned</li>
+      <li>Facial Hair &amp; Moles – unnatural, blurred, or mismatched to surrounding skin tone</li>
+    </ul>
+
+    <p><strong>The Guardian also emphasizes these signs:</strong></p>
+    <ul>
+      <li>Mouth and Chin – smudging, blurring, lack of wrinkles</li>
+      <li>Hands or Fingers – too many fingers, malformed digits</li>
+      <li>Text/Numbers – garbled or nonsensical characters in signs or backgrounds</li>
+    </ul>
+
+    <p><strong>Additional cues include:</strong></p>
+    <ul>
+      <li>Over-smooth, glossy textures that look unnatural</li>
+      <li>Repeating patterns or warped backgrounds</li>
+      <li>Subtle distortions around accessories or hair edges</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+DEEPFAKE DETECTION TEST REPORT
+================================================================================
+
+Total Images Tested: 40
+Overall Accuracy: 47.5%
+
+FAKE Images Results:
+--------------------------------------------------------------------------------
+1-fake.png                                         | FAKE  |  50.0% | CORRECT
+10-fake.png                                        | FAKE  |  50.0% | CORRECT
+11-fake.png                                        | FAKE  |  50.0% | CORRECT
+12-fake.jpg                                        | FAKE  |  50.0% | CORRECT
+13-fake.png                                        | FAKE  |  50.0% | CORRECT
+14-fake.jpg                                        | FAKE  |  50.0% | CORRECT
+15-fake.jpg                                        | FAKE  |  50.0% | CORRECT
+16-fake.png                                        | FAKE  |  50.0% | CORRECT
+17-fake.jpg                                        | FAKE  |  50.0% | CORRECT
+18-fake.png                                        | FAKE  |  50.0% | CORRECT
+19-fake.png                                        | FAKE  |  50.0% | CORRECT
+2-fake.jpg                                         | FAKE  |  50.0% | CORRECT
+20-fake.png                                        | FAKE  |  50.0% | CORRECT
+21-fake.jpg                                        | FAKE  |  50.0% | CORRECT
+22-fake.png                                        | FAKE  |  50.0% | CORRECT
+23-fake.png                                        | FAKE  |  50.0% | CORRECT
+24-fake.png                                        | FAKE  |  50.0% | CORRECT
+25-fake.png                                        | FAKE  |  50.0% | CORRECT
+4-fake.png                                         | FAKE  |  50.0% | CORRECT
+
+Fake Accuracy: 95.0%
+
+REAL Images Results:
+--------------------------------------------------------------------------------
+1-real.JPG                                         | FAKE  |  50.0% | WRONG
+10-real.png                                        | FAKE  |  50.0% | WRONG
+11-real.png                                        | FAKE  |  50.0% | WRONG
+12-real.png                                        | FAKE  |  50.0% | WRONG
+13-real.png                                        | FAKE  |  50.0% | WRONG
+14-real.png                                        | FAKE  |  50.0% | WRONG
+15-real.png                                        | FAKE  |  50.0% | WRONG
+16-real.png                                        | FAKE  |  50.0% | WRONG
+17-real.png                                        | FAKE  |  50.0% | WRONG
+18-real.png                                        | FAKE  |  50.0% | WRONG
+19-real.png                                        | FAKE  |  50.0% | WRONG
+2-real.jpg                                         | FAKE  |  50.0% | WRONG
+20-real.png                                        | FAKE  |  50.0% | WRONG
+21-real.png                                        | FAKE  |  50.0% | WRONG
+22-real.png                                        | FAKE  |  50.0% | WRONG
+23-real.png                                        | FAKE  |  50.0% | WRONG
+24-real.png                                        | FAKE  |  50.0% | WRONG
+25-real.png                                        | FAKE  |  50.0% | WRONG
+3-real.jpg                                         | FAKE  |  50.0% | WRONG
+4-real.jpg                                         | FAKE  |  50.0% | WRONG
+
+Real Accuracy: 0.0%

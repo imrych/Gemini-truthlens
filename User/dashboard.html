@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infobooth — TruthLens</title>
+  <link rel="icon" type="image/x-icon" href="/assets/pp.png"> 
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages/navbar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background:url('/assets/create.png') no-repeat center center fixed;
+      background-size:cover;
+      color: white;
+      padding-top: 80px; /* Push content down so it’s not hidden by fixed navbar */
+      
+      .container {
+        max-width: 800px;
+        margin: -20px 20px;
+        padding: 20px;
+        border-radius: 8px;
+    }
+  }
+  </style>
+</head>
+<body>
+  <!-- Navbar loads here -->
+<div id="navbar-container"></div>
+  <script type="module">
+    import { loadAndInitializeNavbar } from '/backend/firebase.js';
+    // This one function does everything!
+    loadAndInitializeNavbar();
+  </script>
+
+  <div class="container">
+    <h1>Welcome to your Dashboard</h1>
+    <p>This is where your user data, detection results, and TruthQuest progress will appear.</p>
+  </div>
+</body>
+</html>

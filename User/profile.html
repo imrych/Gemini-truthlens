@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/assets/pp.png" />
+    <title>Account Information</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="/pages/sidebar.css">
+    <link rel="stylesheet" href="/pages/navbar.css">
+
+    <style>
+        /* Page-specific styles */
+        body { 
+            background: url('/assets/create.png') no-repeat center center fixed; 
+            background-size: cover; 
+            margin: 0; 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #000000; 
+            padding-top: 60px; /* Space for fixed navbar */
+        }
+        .main-wrapper { 
+            margin-left: 16rem; /* Space for fixed sidebar */
+            min-height: 100vh; 
+        }
+        .input-container { 
+            background-color: transparent; 
+            border: 1px solid rgba(255, 255, 255, 0.6); 
+            border-radius: 0.5rem; 
+            padding: 0.75rem 1rem; 
+        }
+        .profile-pic-overlay { 
+            cursor: pointer; 
+            position: relative; 
+        }
+        .profile-pic-overlay:hover::after { 
+            content: 'Change'; 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-weight: bold; 
+        }
+        .hidden { 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <div id="sidebar-container"></div>
+
+    <div class="main-wrapper"> 
+        <div class="text-white">
+            <main class="main-content-area p-8">
+                <h1 class="text-3xl font-light mb-6">Account Information</h1>
+                <p class="text-lg mb-8">View and edit your personal details below.</p>
+                
+                <div class="flex flex-col md:flex-row gap-10 max-w-4xl">
+                    <form id="profileForm" class="flex-1 space-y-6">
+                        
+                        <div class="flex gap-4">
+                            <div class="input-container flex-1"><label for="firstName" class="block text-sm text-gray-400">First Name:</label><input type="text" id="firstName" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled></div>
+                            <div class="input-container flex-1"><label for="lastName" class="block text-sm text-gray-400">Last Name:</label><input type="text" id="lastName" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled></div>
+                        </div>
+
+                        <div class="input-container"><label for="email" class="block text-sm text-gray-400">Email Address:</label><input type="email" id="email" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled></div>
+
+                        <div class="flex gap-4">
+                            <div class="input-container flex-1"><label for="age" class="block text-sm text-gray-400">Age:</label><input type="number" id="age" placeholder="Loading..." class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled></div>
+                            <div class="input-container flex-1"><label for="sex" class="block text-sm text-gray-400">Sex:</label><select id="sex" class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled><option value="Male">Male</option><option value="Female">Female</option><option value="Others">Others</option></select></div>
+                        </div>
+                        
+                        <div id="passwordSection" class="hidden input-container">
+                            <label for="newPassword" class="block text-sm text-gray-400">New Password (leave blank to keep unchanged):</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password" class="w-full bg-transparent focus:outline-none text-white text-lg mt-1" disabled>
+                            <input type="password" id="confirmPassword" placeholder="Confirm new password" class="w-full bg-transparent focus:outline-none text-white text-lg mt-2" disabled>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button id="editBtn" type="button" class="flex-1 input-container text-center font-semibold text-blue-400 hover:bg-white/10">Edit Profile</button>
+                            <button id="saveBtn" type="submit" class="hidden flex-1 input-container text-center font-semibold text-green-400 hover:bg-white/10">Save Changes</button>
+                            <button id="cancelBtn" type="button" class="hidden flex-1 input-container text-center font-semibold text-gray-400 hover:bg-white/10">Cancel</button>
+                        </div>
+                        <div id="formMessage" class="text-center mt-4"></div>
+
+                    </form>
+                    
+                    <div class="flex-shrink-0 flex justify-center md:justify-start items-center">
+                        <div id="profilePicContainer" class="w-48 h-48 border border-white rounded-full flex items-center justify-center bg-white overflow-hidden">
+                            <i class="fas fa-user text-gray-900 text-[100px]"></i>
+                        </div>
+                        <input type="file" id="profilePicInput" class="hidden" accept="image/*">
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script type="module">
+        // Import all necessary functions from your central firebase.js file
+        import { auth, db, updateUserProfile, validatePassword, loadAndInitializeNavbar } from '/backend/firebase.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+        // --- 1. LOAD SHARED COMPONENTS ---
+        loadAndInitializeNavbar(); // Loads the top navbar
+
+        fetch("/pages/sidebar.html") // Loads the profile settings sidebar
+            .then(res => res.text())
+            .then(htmlString => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlString, "text/html");
+                const sidebar = doc.querySelector(".glass-sidebar");
+                if (sidebar) {
+                    document.getElementById("sidebar-container").innerHTML = sidebar.outerHTML;
+                }
+            });
+
+        // --- 2. GET PAGE ELEMENTS ---
+        const form = document.getElementById('profileForm');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const emailInput = document.getElementById('email');
+        const ageInput = document.getElementById('age');
+        const sexInput = document.getElementById('sex');
+        const passwordSection = document.getElementById('passwordSection');
+        const newPasswordInput = document.getElementById('newPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const profilePicContainer = document.getElementById('profilePicContainer');
+        const profilePicInput = document.getElementById('profilePicInput');
+        const editBtn = document.getElementById('editBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        // --- 3. MANAGE STATE AND UI ---
+        let originalUserData = {};
+        const formInputs = [firstNameInput, lastNameInput, emailInput, ageInput, sexInput, newPasswordInput, confirmPasswordInput];
+
+        const setEditMode = (isEditing) => {
+            formInputs.forEach(input => input.disabled = !isEditing);
+            passwordSection.classList.toggle('hidden', !isEditing);
+            editBtn.classList.toggle('hidden', isEditing);
+            saveBtn.classList.toggle('hidden', !isEditing);
+            cancelBtn.classList.toggle('hidden', !isEditing);
+            profilePicContainer.classList.toggle('profile-pic-overlay', isEditing);
+        };
+        
+        const populateForm = (userData) => {
+            firstNameInput.value = userData.firstName || '';
+            lastNameInput.value = userData.lastName || '';
+            emailInput.value = userData.email || '';
+            ageInput.value = userData.age || '';
+            sexInput.value = userData.sex || 'Male';
+            if (userData.profilePicUrl) {
+                profilePicContainer.innerHTML = `<img src="${userData.profilePicUrl}" alt="Profile Picture" class="w-full h-full object-cover">`;
+            } else {
+                profilePicContainer.innerHTML = `<i class="fas fa-user text-gray-900 text-[100px]"></i>`;
+            }
+        };
+
+        // --- 4. MAIN LOGIC AND EVENT LISTENERS ---
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.replace("/pages/login.html"); return; }
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists()) {
+                originalUserData = userDoc.data();
+                populateForm(originalUserData);
+            }
+        });
+
+        editBtn.addEventListener('click', () => setEditMode(true));
+        
+        cancelBtn.addEventListener('click', () => {
+            populateForm(originalUserData);
+            setEditMode(false);
+            formMessage.textContent = '';
+            newPasswordInput.value = '';
+            confirmPasswordInput.value = '';
+        });
+
+        profilePicContainer.addEventListener('click', () => {
+            if (!editBtn.classList.contains('hidden')) { // Only works in edit mode
+                profilePicInput.click();
+            }
+        });
+
+        profilePicInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    profilePicContainer.innerHTML = `<img src="${event.target.result}" alt="Profile Preview" class="w-full h-full object-cover">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            saveBtn.disabled = true;
+            formMessage.textContent = 'Saving...';
+            formMessage.style.color = 'white';
+
+            const newImageFile = profilePicInput.files[0];
+            const newPassword = newPasswordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            const updateData = {
+                firstName: firstNameInput.value,
+                lastName: lastNameInput.value,
+                email: emailInput.value,
+                age: Number(ageInput.value),
+                sex: sexInput.value,
+            };
+
+            try {
+                if (newPassword) {
+                    if (newPassword !== confirmPassword) throw new Error("Passwords do not match.");
+                    if (!validatePassword(newPassword)) throw new Error("New password does not meet complexity requirements.");
+                }
+                
+                const returnedData = await updateUserProfile(updateData, newPassword || null, newImageFile);
+                
+                originalUserData = { ...originalUserData, ...updateData, ...returnedData };
+                formMessage.textContent = 'Profile updated successfully!';
+                formMessage.style.color = 'lightgreen';
+            } catch (error) {
+                console.error("Profile update failed:", error);
+                formMessage.textContent = `Error: ${error.message}`;
+                formMessage.style.color = 'lightcoral';
+                populateForm(originalUserData); // Revert UI
+            } finally {
+                saveBtn.disabled = false;
+                setEditMode(false);
+                profilePicInput.value = '';
+                newPasswordInput.value = '';
+                confirmPasswordInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>

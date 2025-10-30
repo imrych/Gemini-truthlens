@@ -1,0 +1,76 @@
+/* /css/navbar.css */
+.navbar { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  padding: 10px 30px; 
+  background: linear-gradient(to right, #001144, #000000); 
+  z-index: 1000; 
+  box-sizing: border-box; 
+}
+.navbar .logo { 
+  display: flex; 
+  align-items: center; 
+  text-decoration: none;
+}
+.navbar .logo img { 
+  height: 40px; 
+  margin-right: 10px; 
+}
+.navbar .logo span { 
+  font-weight: 700; 
+  font-size: 30px; 
+  color: white; 
+}
+.navbar .nav-links { 
+  display: flex; 
+  gap: 30px; 
+}
+.navbar .nav-links a { 
+  font-size: 20px; 
+  text-decoration: none; 
+  color: white; 
+  font-weight: 700; 
+  position: relative; 
+}
+.user-menu { 
+  position: relative; 
+}
+.dropdown { 
+  display: none; 
+  position: absolute; 
+  right: 0; 
+  top: 45px; 
+  background: white; 
+  color: black; 
+  min-width: 160px; 
+  border-radius: 5px; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
+  overflow: hidden;
+}
+.dropdown a { 
+  display: block; 
+  padding: 12px; 
+  text-decoration: none; 
+  color: black; 
+  font-weight: 600; 
+}
+.user-menu.active .dropdown { 
+  display: block; 
+}
+.user-icon { 
+  cursor: pointer; 
+  width: 45px; 
+  height: 45px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  color: white; 
+  display: inline-block; 
+  text-align: center; 
+  line-height: 32px; 
+  font-size: 28px; 
+}

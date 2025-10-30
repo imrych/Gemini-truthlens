@@ -1,0 +1,39 @@
+/* Styles for the fixed sidebar */
+.glass-sidebar {
+    background-color: rgba(10, 25, 49, 0.8);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px); 
+    border-right: 1px solid rgba(255, 255, 255, 0.2); 
+    position: fixed; 
+    top: 60px; /* Assuming main navbar height is 60px */
+    left: 0;
+    z-index: 998; /* Should be below the navbar */
+    width: 16rem;
+    height: calc(100vh - 60px);
+    overflow-y: auto; 
+}
+
+/* Sidebar Link Hover Effects */
+.nav-link {
+    position: relative;
+    padding-bottom: 7px !important; 
+    overflow: hidden; 
+    color: #E0E0E0;      /* Example color */
+    font-weight: 550;     /* Example weight */
+}
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0; 
+    width: 0;
+    height: 3px;
+    background: #ff4b5c;
+    transition: width 0.3s ease-in-out;
+}
+.nav-link:hover::after {
+    width: 100%;
+}

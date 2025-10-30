@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="/assets/pp.png">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('/assets/log.png') no-repeat center center fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      background-color: rgba(34, 34, 34, 0.8);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      color: #fff;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    h2 img {
+      width: 70px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    input {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      background-color: #333;
+      border: 1px solid #555;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+    }
+    input:focus {
+      border-color: #4285f4;
+      outline: none;
+    }
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: background-color 0.3s;
+    }
+    button:hover { background-color: #357ae8; }
+    button:disabled { background-color: #555; cursor: not-allowed; }
+
+    .create-account, .forgot-password {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .create-account a, .forgot-password a {
+      color: #4285f4;
+      text-decoration: none;
+    }
+    .create-account a:hover, .forgot-password a:hover {
+      text-decoration: underline;
+    }
+
+    #signInMessage, #signInError {
+      margin-top: 15px;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 5px;
+      display: none; /* Hide by default */
+    }
+    #signInMessage {
+      color: #2ecc71;
+      background-color: rgba(46, 204, 113, 0.1);
+    }
+    #signInError {
+      color: #e74c3c;
+      background-color: rgba(231, 76, 60, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2><img src="/assets/pp.png" alt="Logo">Log In</h2>
+
+  <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" id="submitSignIn">Log In</button>
+  </form>
+
+  <button type="button" id="backHomeBtn">Back Home</button>
+
+  <div class="forgot-password">
+    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+  </div>
+
+  <div class="create-account">
+    Don't have an account? <a href="/pages/create.html">Create one</a>.
+  </div>
+
+  <div id="signInMessage" role="alert" aria-live="assertive"></div>
+  <div id="signInError" role="alert" aria-live="assertive"></div>
+</div>
+
+<script type="module">
+  import { auth, loginUser, sendResetPasswordEmail } from '/backend/firebase.js';
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+  // Check if the user is already logged in and redirect them
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      window.location.replace("/user/dashboard.html");
+    }
+  });
+
+  // Helper function to show messages
+  function showMessage(message, element, isError = false) {
+    element.textContent = message;
+    element.style.display = 'block';
+    if (isError) {
+        document.getElementById('signInMessage').style.display = 'none';
+    } else {
+        document.getElementById('signInError').style.display = 'none';
+    }
+  }
+
+  // --- Get references to all interactive elements ---
+  const form = document.getElementById('loginForm');
+  const successEl = document.getElementById('signInMessage');
+  const errorEl = document.getElementById('signInError');
+  const submitBtn = document.getElementById('submitSignIn');
+  const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+  // NEW: Get the back home button
+  const backHomeBtn = document.getElementById('backHomeBtn');
+
+  // --- Handle login form submission (Unchanged) ---
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    showMessage('Logging in...', successEl);
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+        showMessage('Please enter both email and password.', errorEl, true);
+        submitBtn.disabled = false;
+        return;
+    }
+
+    try {
+      await loginUser(email, password);
+    } catch (error) {
+      console.error("Login failed:", error.code);
+      let message = 'An error occurred. Please try again.';
+      if (error.code === 'auth/invalid-credential') {
+        message = 'Incorrect email or password.';
+      }
+      showMessage(message, errorEl, true);
+      submitBtn.disabled = false;
+    }
+  });
+
+  // --- Handle "Forgot Password" link click (Unchanged) ---
+  forgotPasswordLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = prompt("Please enter your email address to reset your password:");
+    if (email) {
+      try {
+        await sendResetPasswordEmail(email);
+        showMessage('Password reset email sent! Please check your inbox.', successEl);
+      } catch (error) {
+        console.error("Password reset error:", error);
+        showMessage('Could not send reset email. Please check if the email address is correct.', errorEl, true);
+      }
+    }
+  });
+
+  // NEW: Add event listener for the back home button
+  backHomeBtn.addEventListener('click', () => {
+    window.location.href = '/index.html';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="/assets/pp.png"> 
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/pages/navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>TruthQuest — TruthLens</title>
+    <style>
+        :root {
+            --text-light: #E5E7EB;
+            --correct-color: #22C55E;
+            --incorrect-color: #EF4444;
+        }
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            background: url('/assets/create.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 60px;
+            box-sizing: border-box;
+        }
+        main { width: 100%; max-width: 900px; text-align: center; }
+        .hidden { display: none !important; }
+
+        /* --- Splash Screen & Results Styles --- */
+        .splash-title, .results-container h1 { font-size: 4rem; font-weight: 900; margin: 0; }
+        .splash-subtitle { font-size: 1.5rem; font-weight: 500; color: var(--text-light); margin-top: 0.5rem; margin-bottom: 2.5rem; }
+        .play-button { display: inline-block; background-color: #16A34A; color: white; font-weight: 700; font-size: 1.25rem; padding: 0.75rem 2.5rem; border: 2px solid #BBF7D0; border-radius: 9999px; text-decoration: none; box-shadow: 0 0 20px rgba(22, 163, 74, 0.5); transition: transform 0.2s, background-color 0.2s; cursor: pointer; }
+        .play-button:hover { background-color: #15803D; transform: scale(1.05); }
+        .results-container .score { font-size: 5rem; font-weight: 900; margin: 1rem 0; color: #FBBF24; }
+        .results-container .score-text { font-size: 1.5rem; color: var(--text-light); margin-bottom: 2.5rem; }
+        
+        /* --- Quiz Game Styles --- */
+        .quiz-header h1 { font-size: 2.5rem; font-weight: 900; margin: 0; }
+        .quiz-header p { font-size: 1.25rem; color: var(--text-light); margin-top: 0.25rem; }
+        .quiz-images { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+        
+        .image-choice {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem; /* Space between elements */
+            position: relative; /* Needed for the label positioning */
+        }
+
+        .image-choice img { 
+            display: block; 
+            width: 500px; 
+            height: 355px; 
+            object-fit: cover; 
+            border-radius: 1rem; 
+            border: 3px solid transparent; 
+        }
+        .image-choice.correct img { border-color: var(--correct-color); }
+        .image-choice.incorrect img { border-color: var(--incorrect-color); }
+        
+        /* UPDATED: Changed positioning for the A/B label */
+        .image-choice .label { 
+            font-size: 4rem; 
+            font-weight: 900; 
+            /* Removed absolute positioning */
+        }
+        
+        .view-full-button { 
+            background: rgba(55, 65, 81, 0.8); 
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            color: white; 
+            border: 1px solid #6B7280; 
+            border-radius: 0.5rem; 
+            padding: 0.5rem 1rem; /* Increased padding */
+            font-size: 0.875rem; 
+            cursor: pointer;
+            width: 80%;
+            /* NEW: Position it over the image */
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s;
+        }
+
+        /* NEW: Show the "View Full Picture" button on hover */
+        .image-choice:hover .view-full-button {
+            opacity: 1;
+        }
+        
+        .choose-button {
+            background: #3B82F6;
+            color: white;
+            font-weight: 700;
+            border: none;
+            border-radius: 9999px; /* Make it a pill shape */
+            padding: 0.75rem 2rem;
+            cursor: pointer;
+            width: 80%;
+        }
+        .choose-button:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .quiz-feedback { margin-top: 1rem; font-size: 1.25rem; font-weight: 700; min-height: 30px; }
+        .correct-text { color: var(--correct-color); }
+        .incorrect-text { color: var(--incorrect-color); }
+        /* --- Image Modal Styles --- */
+        .modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); display: flex; justify-content: center; align-items: center; }
+        .modal-content { display: block; max-width: 90%; max-height: 90%; border-radius: 0.5rem; }
+        .close-button { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer; }
+        .close-button:hover { color: #bbb; }
+      
+         /* NEW: Container for the buttons on the results screen */
+        .results-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem; /* Space between buttons */
+            margin-top: 2.5rem;
+        }
+
+        /* NEW: Style for the secondary "Done" button */
+        .secondary-button {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding: 0.75rem 2.5rem;
+            border: 2px solid #6B7280; /* Gray border */
+            border-radius: 9999px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .secondary-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+  <div id="navbar-container"></div>
+  
+  <main>
+    <div id="splash-screen" class="splash-container">
+        <h1 class="splash-title">TruthQuest</h1>
+        <p class="splash-subtitle">Are you ready to play?</p>
+        <button id="playBtn" class="play-button">Play Now!</button>
+    </div>
+
+  <div id="quiz-screen" class="hidden">
+        <div class="quiz-header">
+            <h1 id="question-counter">Question 1/10</h1>
+            <p>Please identify which one is AI generated.</p>
+        </div>
+        <div class="quiz-images">
+            <div id="choice-a" class="image-choice" data-choice="A">
+                <img id="image-a" src="" alt="Image A">
+                <button class="view-full-button" data-view-target="image-a">View Full Picture</button>
+                <span class="label">A</span>
+                <button class="choose-button" data-choose="A">Choose A</button>
+            </div>
+            <div id="choice-b" class="image-choice" data-choice="B">
+                <img id="image-b" src="" alt="Image B">
+                <button class="view-full-button" data-view-target="image-b">View Full Picture</button>
+                <span class="label">B</span>
+                <button class="choose-button" data-choose="B">Choose B</button>
+            </div>
+        </div>
+        <div class="quiz-feedback" id="feedback"></div>
+    </div>
+
+    <div id="results-screen" class="hidden">
+        <div class="results-container">
+            <h1>Game Over</h1>
+            <p class="score" id="final-score">0/10</p>
+            <p class="score-text" id="result-message">Good try!</p>
+            
+            <div class="results-buttons">
+                <button id="playAgainBtn" class="play-button">Play Again</button>
+                <button id="doneBtn" class="secondary-button">Done</button>
+            </div>
+        </div>
+    </div>
+  </main>
+  
+  <div id="image-modal" class="modal hidden">
+      <span id="close-modal" class="close-button">&times;</span>
+      <img id="modal-image" class="modal-content" src="" alt="Full-size view of the quiz image">
+  </div>
+
+<script type="module">
+    import { loadAndInitializeNavbar } from '/backend/firebase.js';
+    loadAndInitializeNavbar();
+  
+    // --- GAME LOGIC ---
+    const TOTAL_QUESTIONS = 10;
+    const IMAGE_COUNT = 25;
+
+    // --- DOM Elements ---
+    const splashScreen = document.getElementById('splash-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const playBtn = document.getElementById('playBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const doneBtn = document.getElementById('doneBtn');
+    const choiceA = document.getElementById('choice-a');
+    const choiceB = document.getElementById('choice-b');
+    const imageA = document.getElementById('image-a');
+    const imageB = document.getElementById('image-b');
+    const feedback = document.getElementById('feedback');
+    const questionCounter = document.getElementById('question-counter');
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeModal = document.getElementById('close-modal');
+    const finalScore = document.getElementById('final-score');
+    const resultMessage = document.getElementById('result-message');
+
+    // --- Game State ---
+    let score = 0;
+    let currentQuestion = 0;
+    let correctAnswer = '';
+    let correctAnswerPath = '';
+    let usedRealImages = [];
+    let usedFakeImages = [];
+    let acceptingAnswers = true;
+
+    // --- Helper Functions ---
+    async function findImageExtension(basePath) {
+        // Try to fetch the .jpg version first
+        let path = basePath + '.jpg';
+        let response = await fetch(path, { method: 'HEAD' });
+        if (response.ok) {
+            return path; // Found it!
+        }
+
+        // If .jpg not found, try the .png version
+        path = basePath + '.png';
+        response = await fetch(path, { method: 'HEAD' });
+        if (response.ok) {
+            return path; // Found it!
+        }
+        
+        // If neither is found, return the original path to show a broken image for debugging
+        console.error(`Image not found for base path: ${basePath}`);
+        return basePath + '.jpg'; 
+    }
+
+    function getRandomInt(max) {
+        return Math.floor(Math.random() * max) + 1;
+    }
+
+    function generateUniqueRandom(max, usedArray) {
+        let num;
+        do {
+            num = getRandomInt(max);
+        } while (usedArray.includes(num));
+        usedArray.push(num);
+        return num;
+    }
+
+    // --- Game Flow Functions ---
+    function startGame() {
+        score = 0;
+        currentQuestion = 0;
+        usedRealImages = [];
+        usedFakeImages = [];
+        splashScreen.classList.add('hidden');
+        resultsScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        nextQuestion();
+    }
+
+    function resetToSplash() {
+        resultsScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        splashScreen.classList.remove('hidden');
+    }
+
+    async function nextQuestion() {
+        if (currentQuestion >= TOTAL_QUESTIONS) { showResults(); return; }
+        currentQuestion++;
+        acceptingAnswers = true;
+        
+        feedback.innerHTML = '';
+        choiceA.classList.remove('correct', 'incorrect');
+        choiceB.classList.remove('correct', 'incorrect');
+        questionCounter.textContent = `Question ${currentQuestion}/${TOTAL_QUESTIONS}`;
+        
+        // Enable choice buttons
+        document.querySelectorAll('.choose-button').forEach(btn => btn.disabled = false);
+
+
+        const realImageNum = generateUniqueRandom(IMAGE_COUNT, usedRealImages);
+        const fakeImageNum = generateUniqueRandom(IMAGE_COUNT, usedFakeImages);
+
+        const realImagePath = await findImageExtension(`/static/real/${realImageNum}-real`);
+        const fakeImagePath = await findImageExtension(`/static/fake/${fakeImageNum}-fake`);
+
+        // Randomly assign to A or B
+        if (Math.random() > 0.5) {
+            imageA.src = fakeImagePath;
+            imageB.src = realImagePath;
+            correctAnswer = 'A';
+            correctAnswerPath = fakeImagePath;
+        } else {
+            imageA.src = realImagePath;
+            imageB.src = fakeImagePath;
+            correctAnswer = 'B';
+            correctAnswerPath = fakeImagePath;
+        }
+    }
+
+    function handleChoice(selectedChoice) {
+        if (!acceptingAnswers) return;
+        acceptingAnswers = false;
+        
+        // Disable both choice buttons after an answer is given
+        document.querySelectorAll('.choose-button').forEach(btn => btn.disabled = true);
+
+        const chosenElement = selectedChoice === 'A' ? choiceA : choiceB;
+        
+        if (selectedChoice === correctAnswer) {
+            score++;
+            feedback.innerHTML = `<span class="correct-text">Correct!</span>`;
+            chosenElement.classList.add('correct');
+        } else {
+            feedback.innerHTML = `<span class="incorrect-text">Incorrect! The answer was ${correctAnswer}.</span>`;
+            chosenElement.classList.add('incorrect');
+            const correctElement = correctAnswer === 'A' ? choiceA : choiceB;
+            correctElement.classList.add('correct');
+        }
+
+        setTimeout(nextQuestion, 2000);
+    }
+
+    function showResults() {
+        quizScreen.classList.add('hidden');
+        resultsScreen.classList.remove('hidden');
+        finalScore.textContent = `${score}/${TOTAL_QUESTIONS}`;
+
+        if (score >= 8) {
+            resultMessage.textContent = 'Excellent! You have a sharp eye for detail.';
+        } else if (score >= 5) {
+            resultMessage.textContent = 'Good job! AI images can be tricky.';
+        } else {
+            resultMessage.textContent = 'Keep practicing to sharpen your skills!';
+        }
+    }
+
+    // --- Event Listeners ---
+    playBtn.addEventListener('click', startGame);
+    playAgainBtn.addEventListener('click', startGame);
+    doneBtn.addEventListener('click', resetToSplash);
+    
+    // Listen for clicks on the parent container
+    quizScreen.addEventListener('click', (e) => {
+        // Handle "Choose" button clicks
+        if (e.target.matches('.choose-button')) {
+            handleChoice(e.target.dataset.choose);
+        }
+        // Handle "View Full Picture" button clicks
+        if (e.target.matches('.view-full-button')) {
+            const targetImageId = e.target.dataset.viewTarget;
+            const targetImage = document.getElementById(targetImageId);
+            if(targetImage) {
+                modalImage.src = targetImage.src;
+                imageModal.classList.remove('hidden');
+            }
+        }
+    });
+    
+    closeModal.addEventListener('click', () => imageModal.classList.add('hidden'));
+    imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) imageModal.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

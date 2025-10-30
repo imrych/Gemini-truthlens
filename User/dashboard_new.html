@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TruthLens</title>
+  <link rel="icon" type="image/x-icon" href="/assets/pp.png"> 
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages/navbar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: url('/assets/create.png') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      padding-top: 80px;
+    }
+    
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .welcome-section {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+    
+    .welcome-section h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      padding: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+    
+    .stat-value {
+      font-size: 2.5em;
+      font-weight: 900;
+      margin: 10px 0;
+    }
+    
+    .stat-label {
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .section-title {
+      font-size: 1.8em;
+      margin: 40px 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .history-grid {
+      display: grid;
+      gap: 15px;
+    }
+    
+    .history-item {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 4px solid;
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    
+    .history-item.real { border-left-color: #4CAF50; }
+    .history-item.fake { border-left-color: #f44336; }
+    
+    .history-thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .history-info h4 {
+      margin: 0 0 8px 0;
+    }
+    
+    .history-info p {
+      margin: 5px 0;
+      opacity: 0.8;
+      font-size: 0.9em;
+    }
+    
+    .history-result {
+      text-align: right;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    
+    .history-result.real {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+    }
+    
+    .history-result.fake {
+      background: rgba(244, 67, 54, 0.2);
+      color: #f44336;
+    }
+    
+    .quest-section {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      padding: 30px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .quest-bar {
+      width: 100%;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    
+    .quest-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      opacity: 0.6;
+    }
+    
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <script type="module">
+    import { loadAndInitializeNavbar } from '/backend/firebase.js';
+    loadAndInitializeNavbar();
+  </script>
+
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <h1>👋 Welcome to Your Dashboard</h1>
+      <p>Track your deepfake detection journey and TruthQuest progress</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="border-top: 3px solid #667eea;">
+        <div class="stat-icon">🔍</div>
+        <div class="stat-value" id="totalScans">0</div>
+        <div class="stat-label">Total Scans</div>
+      </div>
+      
+      <div class="stat-card" style="border-top: 3px solid #4CAF50;">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="realDetected">0</div>
+        <div class="stat-label">Real Images</div>
+      </div>
+      
+      <div class="stat-card" style="border-top: 3px solid #f44336;">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-value" id="fakeDetected">0</div>
+        <div class="stat-label">Fake Detected</div>
+      </div>
+      
+      <div class="stat-card" style="border-top: 3px solid #ff9800;">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value" id="avgConfidence">0%</div>
+        <div class="stat-label">Avg Confidence</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">📊 Recent Detection History</h2>
+    <div class="history-grid" id="historyContainer">
+      <div class="empty-state">
+        <i class="fas fa-folder-open" style="font-size: 4em; margin-bottom: 20px;"></i>
+        <h3>No Detection History Yet</h3>
+        <p>Start analyzing images to see your detection history here</p>
+        <a href="/User/Detection.html" class="btn-primary">Start Detection</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🏆 TruthQuest Progress</h2>
+    <div class="quest-section">
+      <h3>🎮 Level <span id="questLevel">1</span> - <span id="questTitle">Novice Truth Seeker</span></h3>
+      <div class="quest-bar">
+        <div class="quest-fill" id="questProgress" style="width: 0%;">
+          <span id="questPercent">0%</span>
+        </div>
+      </div>
+      <p style="opacity: 0.8;">
+        <span id="questScans">0</span> / <span id="questTarget">10</span> scans completed
+      </p>
+      
+      <div style="margin-top: 30px;">
+        <h4>🎯 Achievements</h4>
+        <div id="achievements" style="margin-top: 15px; opacity: 0.6;">
+          Complete more scans to unlock achievements!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let detectionHistory = JSON.parse(localStorage.getItem('detectionHistory') || '[]');
+    
+    function updateStats() {
+      const total = detectionHistory.length;
+      const real = detectionHistory.filter(d => d.prediction === 'REAL').length;
+      const fake = detectionHistory.filter(d => d.prediction === 'FAKE').length;
+      const avgConf = total > 0 ? (detectionHistory.reduce((sum, d) => sum + d.confidence, 0) / total).toFixed(1) : 0;
+      
+      document.getElementById('totalScans').textContent = total;
+      document.getElementById('realDetected').textContent = real;
+      document.getElementById('fakeDetected').textContent = fake;
+      document.getElementById('avgConfidence').textContent = avgConf + '%';
+    }
+    
+    function displayHistory() {
+      const container = document.getElementById('historyContainer');
+      if (detectionHistory.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-folder-open" style="font-size: 4em; margin-bottom: 20px;"></i>
+            <h3>No Detection History Yet</h3>
+            <p>Start analyzing images to see your detection history here</p>
+            <a href="/User/Detection.html" class="btn-primary">Start Detection</a>
+          </div>
+        `;
+        return;
+      }
+      
+      const recent = [...detectionHistory].reverse().slice(0, 10);
+      container.innerHTML = recent.map(item => `
+        <div class="history-item ${item.prediction.toLowerCase()}">
+          <div class="history-thumbnail" style="background: linear-gradient(135deg, ${
+            item.prediction === 'REAL' ? '#4CAF50' : '#f44336'
+          }, rgba(0,0,0,0.3));">
+            <i class="fas fa-${item.prediction === 'REAL' ? 'check-circle' : 'exclamation-triangle'}" 
+               style="font-size: 2.5em; color: white; opacity: 0.7;"></i>
+          </div>
+          <div class="history-info">
+            <h4>${item.filename || 'Unknown'}</h4>
+            <p><i class="far fa-clock"></i> ${new Date(item.timestamp).toLocaleString()}</p>
+            <p><i class="fas fa-chart-line"></i> Confidence: ${item.confidence}%</p>
+          </div>
+          <div class="history-result ${item.prediction.toLowerCase()}">
+            ${item.prediction}<br>
+            <small style="font-size: 0.7em; opacity: 0.8;">${item.confidence}%</small>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function updateQuest() {
+      const scans = detectionHistory.length;
+      const levels = [
+        { level: 1, title: 'Novice Truth Seeker', target: 10 },
+        { level: 2, title: 'Detection Apprentice', target: 25 },
+        { level: 3, title: 'Fake Hunter', target: 50 },
+        { level: 4, title: 'Truth Guardian', target: 100 },
+        { level: 5, title: 'Master Detective', target: 250 }
+      ];
+      
+      let currentLevel = levels[0];
+      for (const level of levels) {
+        if (scans >= level.target) currentLevel = level;
+        else break;
+      }
+      
+      const nextIndex = levels.findIndex(l => l.level === currentLevel.level) + 1;
+      const nextLevel = nextIndex < levels.length ? levels[nextIndex] : currentLevel;
+      const progress = Math.min(100, (scans / nextLevel.target) * 100);
+      
+      document.getElementById('questLevel').textContent = currentLevel.level;
+      document.getElementById('questTitle').textContent = currentLevel.title;
+      document.getElementById('questScans').textContent = scans;
+      document.getElementById('questTarget').textContent = nextLevel.target;
+      document.getElementById('questProgress').style.width = progress + '%';
+      document.getElementById('questPercent').textContent = progress.toFixed(0) + '%';
+      
+      const achievements = [];
+      if (scans >= 1) achievements.push('🌟 First Scan');
+      if (scans >= 10) achievements.push('🔥 Getting Started');
+      if (scans >= 25) achievements.push('⚡ Power User');
+      if (scans >= 50) achievements.push('💎 Expert Detector');
+      if (scans >= 100) achievements.push('👑 Truth Master');
+      
+      document.getElementById('achievements').innerHTML = achievements.length > 0 
+        ? achievements.map(a => `<span style="display: inline-block; margin: 5px; padding: 10px 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">${a}</span>`).join('')
+        : '<p style="opacity: 0.6;">Complete more scans to unlock achievements!</p>';
+    }
+    
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'detectionHistory') {
+        detectionHistory = JSON.parse(e.newValue || '[]');
+        updateStats();
+        displayHistory();
+        updateQuest();
+      }
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      displayHistory();
+      updateQuest();
+    });
+  </script>
+</body>
+</html>

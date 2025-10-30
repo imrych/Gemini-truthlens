@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/assets/pp.png" />
+    <title>Activity Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="/pages/navbar.css">
+    <link rel="stylesheet" href="/pages/sidebar.css">
+
+    <style>
+        
+        /* Only page-specific styles remain */
+        body {
+            background: url('/assets/create.png') no-repeat center center fixed;
+            background-size: cover; 
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000;
+            /* FIX #3: Added padding-top to prevent content from hiding under the navbar */
+            padding-top: 60px;
+        }
+
+        .main-wrapper {
+            margin-left: 16rem; /* Space for the fixed sidebar */
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <div id="sidebar-container"></div>
+  
+  <div class="main-wrapper">
+    <main class="p-8 text-white">
+        <h1 class="text-3xl font-light mb-6">Activity Management</h1>
+        <p class="text-lg">This is where your activity log and management tools will be displayed.</p>
+    </main>
+  </div>
+
+  <script type="module">
+    import { loadAndInitializeNavbar } from '/backend/firebase.js';
+    
+    // This one function loads the navbar and makes it fully interactive
+    loadAndInitializeNavbar();
+
+    // This script loads the sidebar
+    fetch("/pages/sidebar.html")
+      .then(res => res.text())
+      .then(htmlString => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlString, "text/html");
+        const sidebarElement = doc.querySelector(".glass-sidebar");
+        if (sidebarElement) {
+          document.getElementById("sidebar-container").innerHTML = sidebarElement.outerHTML;
+        } else {
+          console.error("Could not find '.glass-sidebar' in the fetched file.");
+        }
+      })
+      .catch(err => console.error("Sidebar load failed:", err));
+  </script>
+
+</body>
+</html>
